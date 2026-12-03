@@ -50,6 +50,13 @@ Assets/_Project/
 - **Switch Weapon:** `1` / `2` / `3` or Mouse Scroll
 - **Pause:** `Escape`
 
+### Debug Shortcuts (In-Editor / Development)
+
+- **God Mode:** `F1`
+- **Kill All Active Bots:** `F2`
+- **Skip Current Room:** `F3`
+- **Restart Scene:** `F5`
+
 ## Credits
 
 - *To be populated as third-party assets (Kenney.nl, freesound.org, jsfxr) are imported.*
