@@ -49,11 +49,14 @@
 - [ ] Wire UI Canvas, audio clips, and VFX prefabs in Unity
 
 ### Week 5: Boss + Polish (Milestone v0.9 — Feature Freeze)
-- [ ] Boss room + balance pass + art/lighting pass
+- [x] 3-phase Boss AI (`BossController`), boss health bar (`BossHealthBarUI`), pickups (`Pickup`, `LootDropper`), and `CheckpointManager`
+- [x] Unity Editor asset generator (`BlockbreakEditorSetup`) for SMG/Shotgun/Sniper & Grunt/Rusher/SniperBot
+- [ ] Build Boss Room in ProBuilder, balance pass + art/lighting pass
 
 ### Week 6: Ship (Tag v1.0)
-- [ ] Profile (60 FPS target), Windows + WebGL builds, test on another machine
-- [ ] itch.io page, gameplay video, final report
+- [x] EditMode logic tests (`BlockbreakLogicTests`), `CREDITS.md`, and `REPORT.md` template
+- [ ] Run Unity Test Runner, profile (60 FPS target), Windows + WebGL builds, test on another machine
+- [ ] itch.io page, gameplay video, complete `REPORT.md`
 
 ## Next Session Task
-> Open the project in Unity 6 / 2022 LTS (3D URP), attach `Packages/` + `ProjectSettings/`, create `WeaponData` (SMG, Shotgun, Sniper) and `BotData` (Grunt, Rusher, Sniper) ScriptableObject assets, assemble the Player, Bot, Door, and HUD prefabs, bake NavMesh in ProBuilder rooms, and playtest.
+> Open the project in Unity 6 / 2022 LTS (3D URP), attach `Packages/` + `ProjectSettings/`, run **Blockbreak > Generate Default ScriptableObjects** in the Unity menu bar, assemble Player/Bot/Boss/Door/HUD prefabs, build Rooms 1–3 + Boss Room in ProBuilder, bake NavMesh, and run EditMode tests + Play Mode playtesting.
