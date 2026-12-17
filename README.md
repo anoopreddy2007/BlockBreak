@@ -47,6 +47,7 @@ Assets/_Project/
 - **Fire:** `Left Mouse Button`
 - **Aim / Scope:** `Right Mouse Button`
 - **Reload:** `R`
+- **Throw Grenade:** `G`
 - **Switch Weapon:** `1` / `2` / `3` or Mouse Scroll
 - **Pause:** `Escape`
 
