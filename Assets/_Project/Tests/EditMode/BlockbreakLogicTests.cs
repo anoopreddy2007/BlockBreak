@@ -74,5 +74,26 @@ namespace Blockbreak.Tests
             Assert.AreEqual(0.1f, data.SecondsBetweenShots, 0.0001f);
             Object.DestroyImmediate(data);
         }
+
+        [Test]
+        public void SaveSystem_RecordLeaderboardRun_SortsDescendingAndCapsAtMax()
+        {
+            SaveSystem.ClearCache();
+            PlayerPrefs.DeleteKey("Blockbreak_SaveJson");
+
+            SaveSystem.RecordLeaderboardRun(300, 45f, 10, maxEntries: 3);
+            SaveSystem.RecordLeaderboardRun(900, 30f, 20, maxEntries: 3);
+            SaveSystem.RecordLeaderboardRun(600, 40f, 15, maxEntries: 3);
+            SaveSystem.RecordLeaderboardRun(100, 60f, 5, maxEntries: 3);
+
+            SaveData loaded = SaveSystem.Load();
+            Assert.AreEqual(3, loaded.leaderboard.Count);
+            Assert.AreEqual(900, loaded.leaderboard[0].score);
+            Assert.AreEqual(600, loaded.leaderboard[1].score);
+            Assert.AreEqual(300, loaded.leaderboard[2].score);
+
+            SaveSystem.ClearCache();
+            PlayerPrefs.DeleteKey("Blockbreak_SaveJson");
+        }
     }
 }
