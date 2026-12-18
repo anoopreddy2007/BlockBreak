@@ -14,11 +14,20 @@ namespace Blockbreak.Core
     }
 
     [Serializable]
+    public class LeaderboardEntry
+    {
+        public int score;
+        public float timeSeconds;
+        public int kills;
+    }
+
+    [Serializable]
     public class SaveData
     {
         public float bestRunTimeSeconds;
         public int bestRunScore;
         public List<RoomSaveEntry> rooms = new List<RoomSaveEntry>();
+        public List<LeaderboardEntry> leaderboard = new List<LeaderboardEntry>();
     }
 
     /// <summary>
@@ -58,6 +67,10 @@ namespace Blockbreak.Core
             if (_cached.rooms == null)
             {
                 _cached.rooms = new List<RoomSaveEntry>();
+            }
+            if (_cached.leaderboard == null)
+            {
+                _cached.leaderboard = new List<LeaderboardEntry>();
             }
 
             return _cached;
@@ -123,6 +136,28 @@ namespace Blockbreak.Core
         public static RoomSaveEntry GetRoomBest(int roomIndex)
         {
             return Load().rooms.Find(r => r.roomIndex == roomIndex);
+        }
+
+        public static void RecordLeaderboardRun(int score, float timeSeconds, int kills, int maxEntries = 5)
+        {
+            SaveData data = Load();
+            data.leaderboard.Add(new LeaderboardEntry
+            {
+                score = score,
+                timeSeconds = timeSeconds,
+                kills = kills
+            });
+            data.leaderboard.Sort((a, b) => b.score.CompareTo(a.score));
+            if (data.leaderboard.Count > maxEntries)
+            {
+                data.leaderboard.RemoveRange(maxEntries, data.leaderboard.Count - maxEntries);
+            }
+            Save(data);
+        }
+
+        public static void ClearCache()
+        {
+            _cached = null;
         }
     }
 }
