@@ -30,6 +30,7 @@ namespace Blockbreak.Weapons
         private PlayerLook _playerLook;
         private SimpleObjectPool _tracerPool;
         private SimpleObjectPool _sparkPool;
+        private SimpleObjectPool _decalPool;
         private Coroutine _reloadRoutine;
 
         private int _currentMag;
@@ -196,6 +197,10 @@ namespace Blockbreak.Weapons
                     {
                         registeredHit = true;
                     }
+                    else
+                    {
+                        SpawnDecal(hit.point, hit.normal);
+                    }
                 }
 
                 SpawnTracer(tracerStart, tracerEnd);
@@ -299,6 +304,11 @@ namespace Blockbreak.Weapons
             {
                 _sparkPool = new SimpleObjectPool(data.hitSparkPrefab, defaultCapacity: 12, maxSize: 48);
             }
+
+            if (data.impactDecalPrefab != null)
+            {
+                _decalPool = new SimpleObjectPool(data.impactDecalPrefab, defaultCapacity: 16, maxSize: 64);
+            }
         }
 
         private void SpawnTracer(Vector3 start, Vector3 end)
@@ -323,6 +333,16 @@ namespace Blockbreak.Weapons
             }
 
             _sparkPool.Get(point, Quaternion.LookRotation(normal));
+        }
+
+        private void SpawnDecal(Vector3 point, Vector3 normal)
+        {
+            if (_decalPool == null)
+            {
+                return;
+            }
+
+            _decalPool.Get(point + normal * 0.01f, Quaternion.LookRotation(-normal));
         }
 
         private void PlayClip(AudioClip clip)

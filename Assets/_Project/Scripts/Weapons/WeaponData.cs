@@ -46,6 +46,7 @@ namespace Blockbreak.Weapons
         [Header("Feedback & Audio")]
         public GameObject tracerPrefab;
         public GameObject hitSparkPrefab;
+        public GameObject impactDecalPrefab;
         public AudioClip fireClip;
         public AudioClip reloadClip;
         public AudioClip dryFireClip;
