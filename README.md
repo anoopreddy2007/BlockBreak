@@ -57,6 +57,7 @@ Assets/_Project/
 - **God Mode:** `F1`
 - **Kill All Active Bots:** `F2`
 - **Skip Current Room:** `F3`
+- **Toggle FPS / Frame-Time Overlay:** `F4`
 - **Restart Scene:** `F5`
 
 ## Credits
