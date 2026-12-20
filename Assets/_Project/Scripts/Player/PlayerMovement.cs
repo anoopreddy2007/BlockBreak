@@ -164,15 +164,28 @@ namespace Blockbreak.Player
                     .With("Down", "<Keyboard>/s")
                     .With("Left", "<Keyboard>/a")
                     .With("Right", "<Keyboard>/d");
+                _moveAction.AddBinding("<Gamepad>/leftStick");
             }
 
-            _jumpAction = jumpActionRef != null
-                ? jumpActionRef.action
-                : new InputAction("Jump", InputActionType.Button, "<Keyboard>/space");
+            if (jumpActionRef != null)
+            {
+                _jumpAction = jumpActionRef.action;
+            }
+            else
+            {
+                _jumpAction = new InputAction("Jump", InputActionType.Button, "<Keyboard>/space");
+                _jumpAction.AddBinding("<Gamepad>/buttonSouth");
+            }
 
-            _sprintAction = sprintActionRef != null
-                ? sprintActionRef.action
-                : new InputAction("Sprint", InputActionType.Button, "<Keyboard>/leftShift");
+            if (sprintActionRef != null)
+            {
+                _sprintAction = sprintActionRef.action;
+            }
+            else
+            {
+                _sprintAction = new InputAction("Sprint", InputActionType.Button, "<Keyboard>/leftShift");
+                _sprintAction.AddBinding("<Gamepad>/leftStickPress");
+            }
 
             if (crouchActionRef != null)
             {
@@ -182,6 +195,7 @@ namespace Blockbreak.Player
             {
                 _crouchAction = new InputAction("Crouch", InputActionType.Button, "<Keyboard>/leftCtrl");
                 _crouchAction.AddBinding("<Keyboard>/c");
+                _crouchAction.AddBinding("<Gamepad>/buttonEast");
             }
         }
 

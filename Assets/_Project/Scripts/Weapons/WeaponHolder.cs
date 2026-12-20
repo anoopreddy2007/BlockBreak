@@ -141,17 +141,26 @@ namespace Blockbreak.Weapons
 
         private void SetupInputs()
         {
-            _fireAction = fireActionRef != null
-                ? fireActionRef.action
-                : new InputAction("Fire", InputActionType.Button, "<Mouse>/leftButton");
+            if (fireActionRef != null) _fireAction = fireActionRef.action;
+            else
+            {
+                _fireAction = new InputAction("Fire", InputActionType.Button, "<Mouse>/leftButton");
+                _fireAction.AddBinding("<Gamepad>/rightTrigger");
+            }
 
-            _aimAction = aimActionRef != null
-                ? aimActionRef.action
-                : new InputAction("Aim", InputActionType.Button, "<Mouse>/rightButton");
+            if (aimActionRef != null) _aimAction = aimActionRef.action;
+            else
+            {
+                _aimAction = new InputAction("Aim", InputActionType.Button, "<Mouse>/rightButton");
+                _aimAction.AddBinding("<Gamepad>/leftTrigger");
+            }
 
-            _reloadAction = reloadActionRef != null
-                ? reloadActionRef.action
-                : new InputAction("Reload", InputActionType.Button, "<Keyboard>/r");
+            if (reloadActionRef != null) _reloadAction = reloadActionRef.action;
+            else
+            {
+                _reloadAction = new InputAction("Reload", InputActionType.Button, "<Keyboard>/r");
+                _reloadAction.AddBinding("<Gamepad>/buttonWest");
+            }
 
             _scrollAction = scrollActionRef != null
                 ? scrollActionRef.action

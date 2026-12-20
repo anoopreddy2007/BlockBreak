@@ -69,9 +69,15 @@ namespace Blockbreak.Player
             }
 
             _yaw = playerBody.eulerAngles.y;
-            _lookAction = lookActionRef != null
-                ? lookActionRef.action
-                : new InputAction("Look", InputActionType.Value, "<Mouse>/delta");
+            if (lookActionRef != null)
+            {
+                _lookAction = lookActionRef.action;
+            }
+            else
+            {
+                _lookAction = new InputAction("Look", InputActionType.Value, "<Mouse>/delta");
+                _lookAction.AddBinding("<Gamepad>/rightStick").WithProcessor("scaleVector2(x=15,y=15)");
+            }
         }
 
         private void OnEnable()
