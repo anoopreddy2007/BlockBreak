@@ -95,5 +95,21 @@ namespace Blockbreak.Tests
             SaveSystem.ClearCache();
             PlayerPrefs.DeleteKey("Blockbreak_SaveJson");
         }
+
+        [Test]
+        public void GameManager_Accuracy01_ComputesExpectedRatio()
+        {
+            _tempGo = new GameObject("GameManagerTest");
+            GameManager gm = _tempGo.AddComponent<GameManager>();
+            gm.ResetRunStats();
+
+            Assert.AreEqual(0f, gm.Accuracy01, 0.0001f);
+
+            gm.RegisterShotFired();
+            gm.RegisterShotFired();
+            gm.RegisterShotHit();
+
+            Assert.AreEqual(0.5f, gm.Accuracy01, 0.0001f);
+        }
     }
 }
