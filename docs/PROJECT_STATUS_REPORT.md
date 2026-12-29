@@ -2,8 +2,8 @@
 
 **Repository:** https://github.com/anoopreddy2007/BlockBreak  
 **Branch:** `main`  
-**Total Commits (prior to this report):** 48  
-**Report Date:** December 25, 2026  
+**Total Commits (prior to this report):** 53  
+**Report Date:** December 29, 2026  
 
 ---
 
@@ -44,6 +44,7 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `PerformanceOverlay.cs` — `F4`-toggleable live FPS and frame-time (`ms`) overlay.
 - `SceneLoader.cs` — Clean scene transition helper resetting `Time.timeScale` and `GameEvents`.
 - `AutoDestroy.cs` — Lifetime auto-destroy helper for temporary non-pooled VFX (e.g., explosions).
+- `CursorLockGuard.cs` — Re-locks mouse cursor on click during `Playing` state (helpful for WebGL).
 
 ### D. AI & Boss (`Assets/_Project/Scripts/AI/`)
 - `BotData.cs` — `ScriptableObject` for Grunt, Rusher, and Sniper stats, reaction delay, inaccuracy, and dash parameters.
@@ -52,6 +53,7 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `BotHealthBarUI.cs` — Billboarded world-space bot health bar.
 - `TargetDummy.cs` — Shooting-range dummy with hit flash and auto-respawn.
 - `LootDropper.cs` — Chance-based pickup drop on bot death.
+- `BotSpawnerTrigger.cs` — One-shot trigger volume for ambush bot spawns.
 
 ### E. Rooms, Modes & Pickups (`Assets/_Project/Scripts/Rooms/`)
 - `RoomController.cs` — Locks doors on entry, starts `WaveSpawner`, unlocks exit on clear, saves room best time/score, triggers Victory on final room, and provides `F2` (kill-all) / `F3` (skip-room) debug keys.
@@ -73,6 +75,8 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `WeaponReloadBarUI.cs` — Reload progress slider synced to `WeaponData.reloadTime`.
 - `AmmoIndicatorUI.cs` — Colors ammo readout when magazine runs low or is reloading.
 - `SensitivityDisplayUI.cs` — Displays numeric sensitivity value in the Pause/Settings menu.
+- `RoomProgressUI.cs` — Shows current room progress (`ROOM X / 4` or `BOSS ROOM`).
+- `WaveCounterUI.cs` — Shows active wave number and remaining bot count.
 - `DamageDirectionIndicator.cs` — Red damage flash + directional hit arrow.
 - `GameHUD.cs` — HP bar, ammo, weapon name, timer, score, kill feed, and room-cleared banner.
 - `BossHealthBarUI.cs` — Boss HP slider and phase indicator.
