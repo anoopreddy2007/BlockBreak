@@ -2,8 +2,8 @@
 
 **Repository:** https://github.com/anoopreddy2007/BlockBreak  
 **Branch:** `main`  
-**Total Commits (prior to this report):** 53  
-**Report Date:** December 29, 2026  
+**Total Commits (prior to this report):** 58  
+**Report Date:** December 30, 2026  
 
 ---
 
@@ -45,6 +45,7 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `SceneLoader.cs` — Clean scene transition helper resetting `Time.timeScale` and `GameEvents`.
 - `AutoDestroy.cs` — Lifetime auto-destroy helper for temporary non-pooled VFX (e.g., explosions).
 - `CursorLockGuard.cs` — Re-locks mouse cursor on click during `Playing` state (helpful for WebGL).
+- `SimpleRotator.cs` — Continuous rotation helper for props and beacons.
 
 ### D. AI & Boss (`Assets/_Project/Scripts/AI/`)
 - `BotData.cs` — `ScriptableObject` for Grunt, Rusher, and Sniper stats, reaction delay, inaccuracy, and dash parameters.
@@ -62,6 +63,7 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `CheckpointManager.cs` — Tracks cleared rooms and safely respawns the `CharacterController` player.
 - `JumpPad.cs` — Trigger launching the player via `AddImpulse`.
 - `SpeedBoostPad.cs` — Floor trigger pad giving a forward velocity impulse for fast room transitions.
+- `RoomTeleporter.cs` — Trigger volume that safely teleports a `CharacterController` player.
 - `Pickup.cs` — Floating/spinning Health, Ammo, and SpeedBoost pickups.
 - `HazardZone.cs` — Pitfall checkpoint respawn or continuous lava damage volume.
 - `SurvivalWaveManager.cs` — Endless escalating survival wave mode capped at 15 simultaneous bots (Stretch).
@@ -77,6 +79,8 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `SensitivityDisplayUI.cs` — Displays numeric sensitivity value in the Pause/Settings menu.
 - `RoomProgressUI.cs` — Shows current room progress (`ROOM X / 4` or `BOSS ROOM`).
 - `WaveCounterUI.cs` — Shows active wave number and remaining bot count.
+- `HeadshotPopupUI.cs` — Flashes a `HEADSHOT!` / `HEADSHOT KILL!` popup on headshots.
+- `LowHealthVignetteUI.cs` — Pulses a red vignette overlay when player HP is low.
 - `DamageDirectionIndicator.cs` — Red damage flash + directional hit arrow.
 - `GameHUD.cs` — HP bar, ammo, weapon name, timer, score, kill feed, and room-cleared banner.
 - `BossHealthBarUI.cs` — Boss HP slider and phase indicator.
