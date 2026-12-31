@@ -2,8 +2,8 @@
 
 **Repository:** https://github.com/anoopreddy2007/BlockBreak  
 **Branch:** `main`  
-**Total Commits (prior to this report):** 58  
-**Report Date:** December 30, 2026  
+**Total Commits (prior to this report):** 61  
+**Report Date:** December 31, 2026  
 
 ---
 
@@ -46,6 +46,7 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `AutoDestroy.cs` — Lifetime auto-destroy helper for temporary non-pooled VFX (e.g., explosions).
 - `CursorLockGuard.cs` — Re-locks mouse cursor on click during `Playing` state (helpful for WebGL).
 - `SimpleRotator.cs` — Continuous rotation helper for props and beacons.
+- `FloatingBob.cs` — Smooth vertical sine-wave bobbing helper for props and beacons.
 
 ### D. AI & Boss (`Assets/_Project/Scripts/AI/`)
 - `BotData.cs` — `ScriptableObject` for Grunt, Rusher, and Sniper stats, reaction delay, inaccuracy, and dash parameters.
@@ -81,6 +82,7 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `WaveCounterUI.cs` — Shows active wave number and remaining bot count.
 - `HeadshotPopupUI.cs` — Flashes a `HEADSHOT!` / `HEADSHOT KILL!` popup on headshots.
 - `LowHealthVignetteUI.cs` — Pulses a red vignette overlay when player HP is low.
+- `RoomTimerUI.cs` — Displays the live run stopwatch formatted as `MM:SS.f`.
 - `DamageDirectionIndicator.cs` — Red damage flash + directional hit arrow.
 - `GameHUD.cs` — HP bar, ammo, weapon name, timer, score, kill feed, and room-cleared banner.
 - `BossHealthBarUI.cs` — Boss HP slider and phase indicator.
