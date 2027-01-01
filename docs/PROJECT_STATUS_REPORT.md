@@ -2,8 +2,8 @@
 
 **Repository:** https://github.com/anoopreddy2007/BlockBreak  
 **Branch:** `main`  
-**Total Commits (prior to this report):** 61  
-**Report Date:** December 31, 2026  
+**Total Commits (prior to this report):** 68  
+**Report Date:** January 1, 2027  
 
 ---
 
@@ -47,6 +47,7 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `CursorLockGuard.cs` — Re-locks mouse cursor on click during `Playing` state (helpful for WebGL).
 - `SimpleRotator.cs` — Continuous rotation helper for props and beacons.
 - `FloatingBob.cs` — Smooth vertical sine-wave bobbing helper for props and beacons.
+- `SimpleScalePulse.cs` — Subtle pulsing scale animation for pads, beacons, and markers.
 
 ### D. AI & Boss (`Assets/_Project/Scripts/AI/`)
 - `BotData.cs` — `ScriptableObject` for Grunt, Rusher, and Sniper stats, reaction delay, inaccuracy, and dash parameters.
@@ -65,6 +66,7 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `JumpPad.cs` — Trigger launching the player via `AddImpulse`.
 - `SpeedBoostPad.cs` — Floor trigger pad giving a forward velocity impulse for fast room transitions.
 - `RoomTeleporter.cs` — Trigger volume that safely teleports a `CharacterController` player.
+- `OneWayDoor.cs` — Trigger barrier that locks a `RoomDoor` after the player passes through.
 - `Pickup.cs` — Floating/spinning Health, Ammo, and SpeedBoost pickups.
 - `HazardZone.cs` — Pitfall checkpoint respawn or continuous lava damage volume.
 - `SurvivalWaveManager.cs` — Endless escalating survival wave mode capped at 15 simultaneous bots (Stretch).
@@ -83,6 +85,10 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `HeadshotPopupUI.cs` — Flashes a `HEADSHOT!` / `HEADSHOT KILL!` popup on headshots.
 - `LowHealthVignetteUI.cs` — Pulses a red vignette overlay when player HP is low.
 - `RoomTimerUI.cs` — Displays the live run stopwatch formatted as `MM:SS.f`.
+- `KillCountUI.cs` — Displays the player's live kill count.
+- `SpeedometerUI.cs` — Displays horizontal movement speed (`m/s`) for bunny-hop/slide tuning.
+- `WeaponNameUI.cs` — Displays the active weapon name and slot index.
+- `ScorePopupUI.cs` — Flashes awarded points on enemy kills.
 - `DamageDirectionIndicator.cs` — Red damage flash + directional hit arrow.
 - `GameHUD.cs` — HP bar, ammo, weapon name, timer, score, kill feed, and room-cleared banner.
 - `BossHealthBarUI.cs` — Boss HP slider and phase indicator.
