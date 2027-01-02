@@ -2,8 +2,8 @@
 
 **Repository:** https://github.com/anoopreddy2007/BlockBreak  
 **Branch:** `main`  
-**Total Commits (prior to this report):** 68  
-**Report Date:** January 1, 2027  
+**Total Commits (prior to this report):** 77  
+**Report Date:** January 2, 2027  
 
 ---
 
@@ -48,6 +48,8 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `SimpleRotator.cs` — Continuous rotation helper for props and beacons.
 - `FloatingBob.cs` — Smooth vertical sine-wave bobbing helper for props and beacons.
 - `SimpleScalePulse.cs` — Subtle pulsing scale animation for pads, beacons, and markers.
+- `SimpleColorPulse.cs` — Smoothly pulses `_BaseColor` via `MaterialPropertyBlock`.
+- `BillboardToCamera.cs` — Keeps world-space UI/sprites facing the main camera.
 
 ### D. AI & Boss (`Assets/_Project/Scripts/AI/`)
 - `BotData.cs` — `ScriptableObject` for Grunt, Rusher, and Sniper stats, reaction delay, inaccuracy, and dash parameters.
@@ -67,6 +69,7 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `SpeedBoostPad.cs` — Floor trigger pad giving a forward velocity impulse for fast room transitions.
 - `RoomTeleporter.cs` — Trigger volume that safely teleports a `CharacterController` player.
 - `OneWayDoor.cs` — Trigger barrier that locks a `RoomDoor` after the player passes through.
+- `CheckpointTrigger.cs` — Trigger volume that updates `CheckpointManager` on player entry.
 - `Pickup.cs` — Floating/spinning Health, Ammo, and SpeedBoost pickups.
 - `HazardZone.cs` — Pitfall checkpoint respawn or continuous lava damage volume.
 - `SurvivalWaveManager.cs` — Endless escalating survival wave mode capped at 15 simultaneous bots (Stretch).
@@ -89,6 +92,11 @@ All core **MVP C# gameplay systems (F1–F11)**, **all planned Stretch systems**
 - `SpeedometerUI.cs` — Displays horizontal movement speed (`m/s`) for bunny-hop/slide tuning.
 - `WeaponNameUI.cs` — Displays the active weapon name and slot index.
 - `ScorePopupUI.cs` — Flashes awarded points on enemy kills.
+- `AccuracyUI.cs` — Displays live player accuracy percentage.
+- `HeadshotCountUI.cs` — Displays live headshot kill count.
+- `ScoreTotalUI.cs` — Displays live total kill score.
+- `GrenadeCountUI.cs` — Displays remaining frag grenades.
+- `PausedOverlayText.cs` — Unscaled-time blinking `PAUSED` text effect.
 - `DamageDirectionIndicator.cs` — Red damage flash + directional hit arrow.
 - `GameHUD.cs` — HP bar, ammo, weapon name, timer, score, kill feed, and room-cleared banner.
 - `BossHealthBarUI.cs` — Boss HP slider and phase indicator.
